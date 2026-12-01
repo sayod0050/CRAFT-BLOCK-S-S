@@ -1,0 +1,396 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  --bg-panel: rgba(14, 19, 23, 0.92);
+  --bg-panel-solid: #11171b;
+  --bg-card: rgba(23, 31, 37, 0.95);
+  --bg-slot: rgba(10, 14, 17, 0.9);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-accent: rgba(52, 211, 153, 0.65);
+  --accent-emerald: #34d399;
+  --accent-emerald-dark: #059669;
+  --accent-amber: #fbbf24;
+  --accent-crimson: #f87171;
+  --accent-sky: #38bdf8;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --font-display: 'Chakra Petch', 'Segoe UI', sans-serif;
+  --font-ui: 'Inter', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #0b1014;
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+#app-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#canvas-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+#canvas-mount canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#ui-root {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.ui-interactive {
+  pointer-events: auto;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons */
+.cb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(26, 35, 42, 0.94);
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.cb-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(36, 48, 58, 0.98);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.cb-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.cb-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cb-btn-primary {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-color: rgba(110, 231, 183, 0.5);
+  color: #03150e;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.28);
+}
+
+.cb-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  border-color: #a7f3d0;
+}
+
+.cb-btn-amber {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  border-color: rgba(253, 230, 138, 0.5);
+  color: #1c1002;
+  font-weight: 700;
+}
+
+.cb-btn-danger {
+  background: rgba(153, 27, 27, 0.88);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fee2e2;
+}
+
+.cb-btn-danger:hover:not(:disabled) {
+  background: rgba(185, 28, 28, 0.96);
+}
+
+/* Panels & Modals (No backdrop-filter over WebGL!) */
+.cb-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 12, 16, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  pointer-events: auto;
+  z-index: 30;
+}
+
+.cb-modal {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  color: var(--text-main);
+  max-width: 96vw;
+  max-height: 92vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cb-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+.cb-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cb-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 3px;
+}
+
+/* Inputs */
+.cb-input,
+.cb-select {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(9, 13, 16, 0.95);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  outline: none;
+}
+
+.cb-input:focus,
+.cb-select:focus {
+  border-color: var(--accent-emerald);
+}
+
+.cb-range {
+  width: 100%;
+  accent-color: var(--accent-emerald);
+  cursor: pointer;
+}
+
+/* HUD */
+.hud-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.crosshair {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hotbar-slot {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 9px;
+  background: rgba(13, 18, 22, 0.86);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease, border-color 0.1s ease;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.hotbar-slot.active {
+  border-color: #34d399;
+  background: rgba(16, 40, 34, 0.94);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 4px 16px rgba(52, 211, 153, 0.3);
+}
+
+.inv-slot {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  background: var(--bg-slot);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.1s ease, background-color 0.1s ease;
+}
+
+.inv-slot:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(26, 35, 42, 0.95);
+}
+
+.inv-slot.selected {
+  border-color: var(--accent-amber);
+  background: rgba(54, 42, 16, 0.8);
+}
+
+.slot-count {
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px #000, 0 0 3px #000;
+  pointer-events: none;
+}
+
+.slot-durability {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  bottom: 3px;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.slot-durability-fill {
+  height: 100%;
+}
+
+/* Mobile Controls */
+.mobile-controls {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 18;
+}
+
+.joystick-base {
+  position: fixed;
+  left: 24px;
+  bottom: 92px;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: rgba(15, 23, 30, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.joystick-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  margin-top: -24px;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.85);
+  border: 2px solid #ecfdf5;
+  pointer-events: none;
+}
+
+.mobile-action-cluster {
+  position: fixed;
+  right: 22px;
+  bottom: 92px;
+  display: grid;
+  grid-template-columns: repeat(2, 62px);
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.mobile-action-btn {
+  width: 62px;
+  height: 62px;
+  border-radius: 14px;
+  background: rgba(15, 23, 30, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f8fafc;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  touch-action: none;
+}
+
+.mobile-action-btn:active {
+  background: rgba(52, 211, 153, 0.35);
+  border-color: var(--accent-emerald);
+}
+
+/* Loading Bar */
+.loading-bar-track {
+  width: min(420px, 82vw);
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.loading-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #fbbf24);
+  transition: width 0.2s ease;
+}
+
+@media (max-width: 640px) {
+  .hotbar-slot {
+    width: 38px;
+    height: 38px;
+  }
+  .inv-slot {
+    width: 44px;
+    height: 44px;
+  }
+}
